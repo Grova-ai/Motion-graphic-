@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Map Flow Animation</title>
+<style>
+    /* 1. Base Setup & Background */
+    body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #111;
+        font-family: 'Arial', sans-serif;
+    }
+
+    #stage {
+        position: relative;
+        width: 400px;
+        height: 700px;
+        /* Replace with your wooden background image URL */
+        background: url('https://via.placeholder.com/400x700/4a3b2c/ffffff?text=Wooden+Background') center/cover;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    /* 2. Common Element Styles */
+    .asset {
+        position: absolute;
+        opacity: 0; /* Hidden by default */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        font-weight: bold;
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    }
+
+    img {
+        max-width: 100%;
+        max-height: 100%;
+        filter: drop-shadow(5px 5px 10px rgba(0,0,0,0.5));
+    }
+
+    /* 3. Positioning the Assets */
+    #paper {
+        top: 20%; left: 10%; width: 80%; height: 60%;
+        background: #f4f4f0; color: black; text-shadow: none;
+        font-size: 24px; border: 1px solid #ccc;
+    }
+    
+    #uk { top: 10%; left: 30%; width: 150px; height: 150px; }
+    #iran { top: 40%; left: 30%; width: 150px; height: 150px; }
+    #usa { top: 70%; left: 30%; width: 150px; height: 150px; }
+    
+    .refinery { width: 80px; height: 80px; left: 5%; }
+    #refinery-uk { top: 25%; }
+    #refinery-usa { top: 80%; }
+
+    .money { width: 60px; height: 40px; z-index: 10; }
+    #money-1 { top: 15%; left: 40%; } /* Starts at UK */
+    #money-2 { top: 75%; left: 40%; } /* Starts at USA */
+
+    .percent { font-size: 40px; right: 10%; }
+    #percent-iran { top: 45%; }
+    #percent-usa { top: 75%; }
+
+    /* 4. Animation Keyframes */
+    @keyframes fadeOut {
+        0% { opacity: 1; transform: scale(1); }
+        100% { opacity: 0; transform: scale(0.9); display: none; }
+    }
+
+    @keyframes fadeInSlide {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes moveMoneyDown {
+        0% { opacity: 0; transform: translateY(0) scale(0.5); }
+        20% { opacity: 1; transform: translateY(0) scale(1); }
+        80% { opacity: 1; transform: translateY(200px) scale(1); }
+        100% { opacity: 0; transform: translateY(200px) scale(0.5); }
+    }
+
+    @keyframes moveMoneyUp {
+        0% { opacity: 0; transform: translateY(0) scale(0.5); }
+        20% { opacity: 1; transform: translateY(0) scale(1); }
+        80% { opacity: 1; transform: translateY(-200px) scale(1); }
+        100% { opacity: 0; transform: translateY(-200px) scale(0.5); }
+    }
+
+    /* 5. Animation Sequence Timing */
+    /* Paper stays for 2s, then fades out */
+    #paper {
+        opacity: 1;
+        animation: fadeOut 0.5s ease-in forwards;
+        animation-delay: 2s;
+    }
+
+    /* UK and Iran appear at 2.5s */
+    #uk, #iran, #refinery-uk {
+        animation: fadeInSlide 0.8s ease-out forwards;
+        animation-delay: 2.5s;
+    }
+
+    /* Money flows from UK to Iran at 3.5s */
+    #money-1 {
+        animation: moveMoneyDown 2s ease-in-out forwards;
+        animation-delay: 3.5s;
+    }
+
+    /* USA appears at 5s */
+    #usa, #refinery-usa {
+        animation: fadeInSlide 0.8s ease-out forwards;
+        animation-delay: 5s;
+    }
+
+    /* Money flows from USA to Iran at 6s */
+    #money-2 {
+        animation: moveMoneyUp 2s ease-in-out forwards;
+        animation-delay: 6s;
+    }
+
+    /* Percentages pop in at 8s */
+    #percent-iran, #percent-usa {
+        animation: fadeInSlide 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        animation-delay: 8s;
+    }
+</style>
+</head>
+<body>
+
+<div id="stage">
+    <div id="paper" class="asset">
+        <h2 style="color: black;">INTERNATIONAL<br>CONSORTIUM</h2>
+    </div>
+
+    <div id="uk" class="asset">
+        <img src="https://via.placeholder.com/150/ff4444/ffffff?text=UK+Map" alt="UK">
+    </div>
+    <div id="refinery-uk" class="asset refinery">
+        <img src="https://via.placeholder.com/80/555555/ffffff?text=Refinery" alt="Refinery">
+    </div>
+
+    <div id="iran" class="asset">
+        <img src="https://via.placeholder.com/150/4444ff/ffffff?text=IRAN+Map" alt="Iran">
+    </div>
+
+    <div id="usa" class="asset">
+        <img src="https://via.placeholder.com/150/cccccc/000000?text=USA+Map" alt="USA">
+    </div>
+    <div id="refinery-usa" class="asset refinery">
+        <img src="https://via.placeholder.com/80/555555/ffffff?text=Refinery" alt="Refinery">
+    </div>
+
+    <div id="money-1" class="asset money">
+        <img src="https://via.placeholder.com/60x40/85bb65/ffffff?text=$$" alt="Money">
+    </div>
+    <div id="money-2" class="asset money">
+        <img src="https://via.placeholder.com/60x40/85bb65/ffffff?text=$$" alt="Money">
+    </div>
+
+    <div id="percent-iran" class="asset percent">50%</div>
+    <div id="percent-usa" class="asset percent">50%</div>
+</div>
+
+</body>
+  </html>
